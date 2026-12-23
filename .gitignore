@@ -221,3 +221,37 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# TysonLM private and generated resources
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+*.pt
+*.pth
+*.gguf
+*.safetensors
+*.bin
+*.db
+*.db-*
+*.sqlite
+*.sqlite3
+*.sqlite3-*
+*.zip
+*.7z
+*.log
+*.pyc
+__pycache__/
+.venv/
+venv/
+models/
+checkpoints/
+indexes/
+chat_local/
+sessions/
+backup*/
+titan_dataset*/
+titan_genesis_*/
+tysonlm_mobile.py
+TysonLM_OpenAI_Bridge*/

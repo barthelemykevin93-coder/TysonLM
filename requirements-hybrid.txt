@@ -1,0 +1,9 @@
+llama-cpp-python==0.3.18
+numpy==2.5.5
+psutil==7.2.2
+fastembed==0.10.0
+spacy==3.8.21
+dspy==3.5.1
+pypdf==7.4.2
+python-docx==1.2.0
+requests==2.34.2

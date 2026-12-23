@@ -1,0 +1,37 @@
+#library{display:grid;gap:0;margin:13px 0 2px}
+#library button,#library a{display:flex;align-items:center;text-decoration:none;justify-content:flex-start;font-size:13px;color:#d7d6d4;gap:12px;padding:8px 11px;border-radius:9px}
+#library i{color:#d39f69}#library a:hover{background:#ffffff0b}
+#contextBar{display:flex;align-items:center;gap:9px;min-height:44px;background:#161618;padding:8px 25px;border-bottom:1px solid #252527;font-size:12px;flex-wrap:wrap}
+#contextBar select{padding:5px 9px;border-radius:7px;border:1px solid #3b3b40;background:#212125}
+#contextBar #mode{color:#ffc185}#about{color:#ccc;border:1px solid #44444a;border-radius:50%;width:24px;height:24px;padding:0;margin-left:auto}
+#augment,.inline,#augment label{display:flex;align-items:center;gap:6px;color:#ccc}
+#augment{gap:16px;flex-wrap:wrap}
+input[type=checkbox]{accent-color:var(--amber);width:15px;height:15px;margin:0}label:has(input[type=checkbox]){cursor:pointer}
+#contextBar label:has(input:disabled){opacity:.55}
+#messages .assistant{margin-bottom:8px}#messages .note{font-size:11.5px;margin:8px 0}
+.actions037{display:flex;flex-wrap:wrap;gap:6px;margin:3px 0 24px}
+.actions037 button,dialog .compare{background:#202023;color:#ccc;padding:5px 10px;font-size:12px;border:1px solid #333337;border-radius:8px}
+.actions037 button:first-child{color:#ffc17e}
+.actions037 button:hover,dialog .compare:hover{border-color:var(--amber);color:var(--amber)}
+#notice{position:absolute;z-index:2;max-width:min(420px,90%);top:120px;left:50%;transform:translateX(-50%);padding:10px 20px;background:#36291e;border:1px solid #754f2d;border-radius:12px;color:#ffd7a7}
+dialog.sheet{width:min(670px,94vw);max-height:86dvh;overflow-y:auto;scrollbar-width:thin}
+dialog.sheet h2,dialog#rating h2{margin-bottom:0}
+.source{color:#ffb365;font-size:12px;margin:6px 0 14px}
+#entry,#lookup{display:grid;grid-template-columns:1.6fr 1fr auto;align-items:center;gap:8px;margin:16px 0}
+#entry{grid-template-columns:1fr 1.65fr auto}
+#entry input,#lookup input,#lookup select{margin:0;min-width:0}
+#rating textarea{display:block;min-height:110px;margin:6px 0;border-radius:9px;background:#121214;padding:10px;font-size:14px;color:#eee;border:1px solid var(--line)}
+#better:focus{border-color:var(--amber)}
+.sheet h3{margin:15px 0 6px;font-size:15px}.sheet ol{padding-left:22px}
+.sheet section,.sheet details{margin:14px 0;padding:14px 16px;background:#121214;border-radius:12px}
+.sheet section h3:first-child{margin:0}.sheet p{margin:6px 0 12px;color:#d1d1d5}
+.sheet .compare{display:inline-flex;margin:3px}.sheet li{margin:6px 0;font-size:14px}
+.sheet summary{color:#ffbd76;cursor:pointer}.sheet small{font-size:11px;color:#aaa}
+.sheet pre{max-width:100%;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.7;background:#111114;color:#ffd39e;font-size:13px;padding:16px;border-radius:10px}
+.sheet,.sheet p,.sheet h3{overflow-wrap:anywhere}
+#clearNotes,.panelError,dialog p.panelError{color:#ffb19b}
+@media(max-width:900px){#params{display:none}#contextBar{padding:8px 12px}}
+@media(max-width:600px){#contextBar{gap:6px}#contextBar select{max-width:43%;font-size:11px;padding:5px 3px}#augment{order:4;gap:11px;font-size:11px}
+#lookup,#entry{grid-template-columns:1fr 1fr}#entry input:nth-child(2),#lookup input{grid-column:span 2;grid-row:1}
+dialog.sheet{padding:16px}header select{max-width:65%;font-size:14px}#ideas button{font-size:12px}.actions037 button{padding:5px 7px}}
+@media(max-height:700px){.brand{margin-bottom:14px}.wave{height:60px}#welcome p{margin:9px 0 14px}#library button,#library a{padding:5px 11px}header{height:52px}}

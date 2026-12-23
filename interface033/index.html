@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="session" content="__SESSION__"><title>TysonLM · Conversations</title>
+<link rel="icon" href="data:,"><link rel="stylesheet" href="/theme.css"><link rel="stylesheet" href="/reveil.css">
+<script defer src="/outils.js"></script><script defer src="/app.js"></script></head>
+<body>
+<svg class="defs" xmlns="http://www.w3.org/2000/svg"><defs>
+<symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol><symbol id="i-panel" viewBox="0 0 24 24"><path d="M3 5h18v14H3zM9 5v14"/></symbol><symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 7h5m5 0h6M4 17h9m5 0h2M9 4v6h5V4zM13 14v6h5v-6z"/></symbol><symbol id="i-send" viewBox="0 0 24 24"><path d="M12 20V4m-7 7 7-7 7 7"/></symbol><symbol id="i-stop" viewBox="0 0 24 24"><path d="M6 6h12v12H6z"/></symbol><symbol id="i-copy" viewBox="0 0 24 24"><path d="M8 8h12v13H8zM15 5V3H4v13h1"/></symbol><symbol id="i-bubble" viewBox="0 0 24 24"><path d="M4 4h16v13H9l-5 4z"/></symbol><symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M6 18 18 6"/></symbol><symbol id="i-power" viewBox="0 0 24 24"><path d="M12 2v10M6 5a9 9 0 1 0 12 0"/></symbol><symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 18 18 5M6 5h12v12"/></symbol><symbol id="i-search" viewBox="0 0 24 24"><path d="M16 16l5 5M4 10a6.5 6.5 0 1 0 13 0 6.5 6.5 0 1 0-13 0"/></symbol><symbol id="i-pen" viewBox="0 0 24 24"><path d="M4 16 17 3l4 4L8 20l-5 1zM14 6l4 4"/></symbol><symbol id="i-night" viewBox="0 0 24 24"><path d="M20 14A9 9 0 0 1 10 3a9 9 0 1 0 10 11"/></symbol><symbol id="i-book" viewBox="0 0 24 24"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></symbol></defs></svg>
+<div id="shade"></div>
+<aside id="side">
+<div class="brand"><svg viewBox="0 0 36 36" aria-hidden="true"><path fill="currentColor" d="M3 6h30l-5 7H8zm6 10h18l-5 7h-8zm6 10h6l-3 6z"/></svg>TysonLM <small>Rebirth Preview</small></div>
+<button id="new" class="accent"><i data-icon="plus"></i>Nouvelle conversation</button>
+<nav aria-label="Ressources locales" id="library">
+<button id="lex"><i data-icon="book"></i>TysonLex</button>
+<button id="rebirthTools">Outils Hybrid</button><button id="rebirthTrainer">TysonTrainer</button><button id="notes"><i data-icon="pen"></i>TysonMemory</button>
+<a href="/bilan" target="_blank" rel="noopener" id="report" hidden><i data-icon="arrow"></i>Tableau de bord</a>
+</nav>
+<label class="search"><i data-icon="search"></i><input id="query" placeholder="Rechercher" aria-label="Rechercher une conversation"></label>
+<h4>Historique</h4>
+<div id="history"></div>
+<div class="bottom"><span class="dot"></span><span id="status">Connexion…</span><button id="quit" title="Quitter TysonLM" aria-label="Quitter"><i data-icon="power"></i></button></div>
+</aside>
+<main><header>
+<button id="menu" title="Afficher ou masquer l’historique" aria-label="Historique"><i data-icon="panel"></i></button>
+<select id="model" aria-label="Modèle"><option value="C">C 0.3.2 · Littérature</option><option value="D">D 0.3.5 · Mixte</option><option value="C34">C 0.3.4 · Conversation</option><option value="A+">A+ 0.3.2 · Littérature</option></select>
+<span id="params"></span><button id="settings" aria-label="Paramètres"><i data-icon="sliders"></i><span>Paramètres</span></button>
+</header>
+<div id="contextBar">
+<select id="mode" aria-label="Mode de réponse">
+<option value="pur">Neuronal pur</option><option value="augmente">Neuronal augmenté</option><option value="direct">Consultation directe</option>
+</select><select id="persona" aria-label="Profil de conversation"></select>
+<div id="augment" hidden>
+<label><input id="useMem" type="checkbox" checked>Mémoire</label>
+<label><input id="useLex" type="checkbox" checked>TysonLex</label>
+<label title="Bonus sur les préfixes connus, sans remplacement"><input id="guide" type="checkbox">Guidage lexical</label>
+</div><button id="about" aria-label="Aide sur le mode" title="Modes et commandes">?</button>
+</div>
+<div id="feed"><div id="welcome">
+<svg class="wave" viewBox="0 0 820 113" fill="none" stroke="url(#ink)" stroke-width="1.25" aria-hidden="true"><defs><linearGradient id="ink"><stop stop-color="#ffac53" stop-opacity="0"/><stop offset=".27" stop-color="#e67732"/><stop offset=".48" stop-color="#ffc579"/><stop offset=".7" stop-color="#f28140"/><stop offset="1" stop-color="#ff933b" stop-opacity="0"/></linearGradient></defs><path opacity="1.00" d="M0 76 C140 74 140 56 204 56 S300 -44 403 46 S552 70 625 66 S760 77 820 75"/><path opacity="0.96" d="M0 76.2 C140 74 140 57.6 204 57.2 S300 -40 403 48 S552 68.3 625 66.5 S760 77 820 75"/><path opacity="0.92" d="M0 76.4 C140 74 140 59.2 204 58.4 S300 -36 403 50 S552 66.6 625 67 S760 77 820 75"/><path opacity="0.89" d="M0 76.6 C140 74 140 60.8 204 59.6 S300 -32 403 52 S552 64.9 625 67.5 S760 77 820 75"/><path opacity="0.85" d="M0 76.8 C140 74 140 62.4 204 60.8 S300 -28 403 54 S552 63.2 625 68 S760 77 820 75"/><path opacity="0.81" d="M0 77 C140 74 140 64 204 62 S300 -24 403 56 S552 61.5 625 68.5 S760 77 820 75"/><path opacity="0.77" d="M0 77.2 C140 74 140 65.6 204 63.2 S300 -20 403 58 S552 59.8 625 69 S760 77 820 75"/><path opacity="0.73" d="M0 77.4 C140 74 140 67.2 204 64.4 S300 -16 403 60 S552 58.1 625 69.5 S760 77 820 75"/><path opacity="0.70" d="M0 77.6 C140 74 140 68.8 204 65.6 S300 -12 403 62 S552 56.4 625 70 S760 77 820 75"/><path opacity="0.66" d="M0 77.8 C140 74 140 70.4 204 66.8 S300 -8 403 64 S552 54.7 625 70.5 S760 77 820 75"/><path opacity="0.62" d="M0 78 C140 74 140 72 204 68 S300 -4 403 66 S552 53 625 71 S760 77 820 75"/><path opacity="0.58" d="M0 78.2 C140 74 140 73.6 204 69.2 S300 0 403 68 S552 51.3 625 71.5 S760 77 820 75"/><path opacity="0.54" d="M0 78.4 C140 74 140 75.2 204 70.4 S300 4 403 70 S552 49.6 625 72 S760 77 820 75"/><path opacity="0.51" d="M0 78.6 C140 74 140 76.8 204 71.6 S300 8 403 72 S552 47.900000000000006 625 72.5 S760 77 820 75"/><path opacity="0.47" d="M0 78.8 C140 74 140 78.4 204 72.8 S300 12 403 74 S552 46.2 625 73 S760 77 820 75"/><path opacity="0.43" d="M0 79 C140 74 140 80 204 74 S300 16 403 76 S552 44.5 625 73.5 S760 77 820 75"/><path opacity="0.39" d="M0 79.2 C140 74 140 81.6 204 75.2 S300 20 403 78 S552 42.8 625 74 S760 77 820 75"/><path opacity="0.35" d="M0 79.4 C140 74 140 83.2 204 76.4 S300 24 403 80 S552 41.1 625 74.5 S760 77 820 75"/><path opacity="0.32" d="M0 79.6 C140 74 140 84.8 204 77.6 S300 28 403 82 S552 39.400000000000006 625 75 S760 77 820 75"/><path opacity="0.28" d="M0 79.8 C140 74 140 86.4 204 78.8 S300 32 403 84 S552 37.7 625 75.5 S760 77 820 75"/></svg>
+<h1 id="greet">On discute<span> ?</span></h1>
+<p id="subtitle">Écris à Tyson ou choisis une amorce.</p>
+<div id="ideas">
+<button data-start="Salut Tyson, comment tu vas ?"><i data-icon="bubble"></i>Dire bonjour<i data-icon="arrow"></i></button>
+<button data-start="Dans le silence de la nuit, une voix se fit entendre."><i data-icon="night"></i>Imaginer une scène<i data-icon="arrow"></i></button>
+<button data-start="— Pourquoi es-tu revenu ? demanda-t-elle."><i data-icon="book"></i>Ouvrir un dialogue<i data-icon="arrow"></i></button>
+</div></div><div id="messages" role="log"></div></div>
+<div id="notice" role="status" hidden></div>
+<footer><div id="error" role="alert" hidden></div>
+<div id="composer"><textarea rows="2" maxlength="4096" id="input" placeholder="Écrire à TysonLM…" aria-label="Message"></textarea>
+<div class="row"><span id="format"></span><span id="count"></span><span id="progress" role="status"></span>
+<button id="send" class="accent" aria-label="Envoyer" title="Envoyer (Entrée)"><i data-icon="send"></i></button></div></div>
+<div class="hint">Modèle expérimental · Les réponses peuvent être incohérentes. <span>Maj + Entrée pour sauter une ligne.</span></div></footer>
+</main>
+<dialog id="prefs"><div class="row"><h2>Génération</h2><button class="close" aria-label="Fermer"><i data-icon="close"></i></button></div>
+<form id="options">
+<label>Modèle<select name="model"><option value="C">TysonLM C 0.3.2 · 128 tokens</option><option value="D">TysonLM D 0.3.5 · 512 tokens</option><option value="C34">TysonLM C 0.3.4 · Conversation expérimentale</option><option value="A+">TysonLM A+ 0.3.2 · 64 tokens</option></select></label>
+<label>Format expérimental<select name="format"><option value="roles">Conversation · Moi / TysonLM</option><option value="dialogue">Dialogue · tirets</option><option value="suite">Continuation libre</option></select></label>
+<div class="numbers">
+<label>Température<input name="temperature" type="number" required min="0.1" max="2" step="0.05"></label><label>Nouveaux tokens<input name="length" type="number" required min="1" max="256" step="1"></label><label>Top-k · 0 désactive<input name="k" type="number" required min="0" max="143" step="1"></label><label>Top-p<input name="p" type="number" required min="0.05" max="1" step="0.05"></label><label>Graine aléatoire<input name="seed" type="number" required min="0" max="2147483647" step="1"></label>
+</div><p>Seuls les échanges récents qui tiennent dans le contexte sont transmis. Les modèles sont expérimentaux et peuvent produire des réponses incohérentes.</p>
+<div class="row"><button type="button" id="defaults">Rétablir les réglages</button><button class="accent">Appliquer</button></div></form></dialog>
+<dialog id="actions"><h2>Conversation</h2><form id="edit"><input id="title" required maxlength="100" aria-label="Titre"><div class="row"><button type="button" id="remove">Supprimer</button><button type="button" class="close">Annuler</button><button class="accent">Renommer</button></div></form></dialog>
+<dialog id="comparison"><div class="row"><h2>Comparer les modèles</h2><button id="leave">Fermer</button></div>
+<p id="question"></p><div id="variants"></div><div class="row"><small id="state" role="status"></small><button class="accent" id="cancel">Arrêter</button></div></dialog>
+<dialog id="dictionary" class="sheet"><div class="row"><h2>TysonLex</h2><button class="close" aria-label="Fermer"><i data-icon="close"></i></button></div>
+<div class="source">Consultation directe · Dictionnaire local</div>
+<form id="lookup"><input id="term" placeholder="Mot, forme conjuguée ou expression" aria-label="Recherche lexicale" maxlength="100">
+<select id="pos" aria-label="Classe grammaticale"><option value="">Toutes les classes</option><option>nom</option><option>verbe</option><option>adjectif</option><option>adverbe</option><option>pronom personnel</option><option>interjection</option><option>préposition</option><option>locution</option><option>abréviation</option></select>
+<button class="accent">Chercher</button></form>
+<div id="matches" aria-live="polite"></div></dialog>
+<dialog id="memories" class="sheet"><div class="row"><h2>TysonMemory</h2><button class="close" aria-label="Fermer"><i data-icon="close"></i></button></div>
+<div class="source" id="memTitle"></div><p>Notes locales de cette conversation. Pour les transmettre au réseau, choisis le mode augmenté et active Mémoire.</p>
+<label class="inline"><input type="checkbox" id="enabled">Autoriser le rappel dans cette conversation</label>
+<form id="entry"><input id="key" maxlength="45" placeholder="Clé, par ex. prénom" aria-label="Clé" required><input id="value" maxlength="280" placeholder="Valeur" aria-label="Valeur" required>
+<button class="accent" id="saveNote">Mémoriser</button></form><button id="discard" hidden>Annuler la modification</button>
+<div id="saved"></div><button id="clearNotes">Effacer les mémoires de ce profil</button>
+<p>Une suppression retire les notes du rappel. Les anciens prompts et les retours déjà enregistrés restent dans leurs journaux.</p></dialog>
+<dialog id="rating"><div class="row"><h2>Évaluer la réponse</h2><button class="close" aria-label="Fermer"><i data-icon="close"></i></button></div>
+<form id="review"><label>Ton avis<select id="ratingType"></select></label>
+<label>Ta proposition<textarea id="better" rows="4" maxlength="4096" placeholder="Écris la réponse que tu aurais préférée…"></textarea></label>
+<p>Enregistrement local séparé avec le texte original, le contexte et le modèle. Aucun entraînement automatique.</p>
+<button class="accent">Enregistrer mon avis</button></form></dialog>
+<dialog id="details" class="sheet"><div class="row"><h2 id="sheetTitle">Détails</h2><button class="close" aria-label="Fermer"><i data-icon="close"></i></button></div><div id="info"></div></dialog>
+</body></html>

@@ -1,0 +1,12 @@
+<!doctype html><html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>TysonTrainer</title>
+<style>body{background:#121213;color:#eee;font:16px/1.5 system-ui;max-width:1050px;margin:4% auto;padding:16px}header{color:#ffa044;font-weight:bold;letter-spacing:3px}button{background:#ff953f;border:none;border-radius:20px;padding:12px 20px;font-weight:bold;cursor:pointer}form{float:right}section{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px}article{padding:16px;background:#232325;border-radius:14px;color:#c1bfbe}b{display:block;color:white;font-size:23px}p,summary{color:#ffb772}pre{white-space:pre-wrap;overflow-wrap:anywhere}details{border-bottom:1px solid #444;padding:12px 0}summary{cursor:pointer}</style>
+<form method="post" action="/TOKEN"><button>Arrêt propre</button></form>
+<header>TYSONLM　/　ALEXANDRIA II</header><h1>TysonTrainer</h1><p id="status"></p><section></section><h2>Sessions récentes</h2><main></main>
+<script>
+const [s,...old]=PAYLOAD, m=s.after||s.before||{};
+document.querySelector('#status').textContent=[s.status||'Prêt',s.mode,s.reason,s.saved].filter(Boolean).join(' · ');
+for(const [key,val] of Object.entries({'Étapes de session':s.steps,'Tokens':s.tokens,'Tokens / s':s.tps,'Écoulé · min':s.seconds/60,'Reste · min':s.remaining/60,'Loss':s.loss,'BPC validation':m.bpc,'Lexique · %':100*m.lexique,'Formes · %':100*m.formes,'Couverture · %':s.coverage,'Mémoire · Mio':s.ram,'Checkpoint':s.checkpoint,'Œuvres':s.works,'Niveau':s.level,'Heures / volume':s.hours_epoch})){
+let a=document.createElement('article'),b=document.createElement('b');a.textContent=key;b.textContent=Number.isFinite(val)?val.toLocaleString('fr',{maximumFractionDigits:4}):'—';a.append(b);document.querySelector('section').append(a)}
+for(const item of old){let d=document.createElement('details'),t=document.createElement('summary'),p=document.createElement('pre');t.textContent=[item.start,item.mode,item.status,item.steps+' pas'].join(' · ');p.textContent=JSON.stringify(item,null,2);d.append(t,p);document.querySelector('main').append(d)}
+if(!document.querySelector('details[open]'))setTimeout(()=>{if(!document.querySelector('details[open]'))location.reload()},5000)
+</script></html>
